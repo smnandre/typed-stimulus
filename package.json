@@ -1,0 +1,24 @@
+{
+  "name": "typed-stimulus",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "types": "tsc --noEmit -p tsconfig.json",
+    "types:js-error": "tsc --noEmit -p tsconfig.js-error.json",
+    "check": "node scripts/check.mjs",
+    "demo": "esbuild demo/main.ts --bundle --outdir=demo/dist --servedir=demo --serve=8000",
+    "demo:build": "esbuild demo/main.ts --bundle --outdir=demo/dist",
+    "coverage": "vitest run --coverage",
+    "mutations": "node scripts/mutations.mjs"
+  },
+  "devDependencies": {
+    "@hotwired/stimulus": "^3.2.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.0.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "description": "Typed Stimulus controllers on top of stock Stimulus 3.2: a prototype"
+}

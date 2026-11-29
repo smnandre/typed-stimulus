@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>stimulus-typed demo</title>
+    <style>
+        :root {
+            color-scheme: light dark;
+            --line: color-mix(in oklab, currentColor 20%, transparent);
+            --accent: oklch(55% 0.18 260);
+            --danger: oklch(55% 0.2 25);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font: 16px/1.5 system-ui, sans-serif;
+            max-width: 40rem;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        h1 { font-size: 1.4rem; margin-block: 0 0.25rem; }
+        h2 { font-size: 1.05rem; margin-block: 2rem 0.5rem; }
+        p { margin-block: 0.25rem 1rem; opacity: 0.8; }
+        textarea {
+            width: 100%;
+            min-height: 6rem;
+            padding: 0.5rem;
+            font: inherit;
+            border: 1px solid var(--line);
+            border-radius: 0.375rem;
+            background: transparent;
+            color: inherit;
+        }
+        button {
+            font: inherit;
+            padding: 0.25rem 0.75rem;
+            border: 1px solid var(--line);
+            border-radius: 0.375rem;
+            background: transparent;
+            color: inherit;
+            cursor: pointer;
+        }
+        button:hover { border-color: var(--accent); }
+        .row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-block-start: 0.5rem; }
+        output { margin-inline-end: auto; font-variant-numeric: tabular-nums; }
+        [data-controller="counter"].over textarea { border-color: var(--danger); }
+        [data-controller="counter"].over output { color: var(--danger); }
+        .panel { padding: 0.75rem; border: 1px solid var(--line); border-radius: 0.375rem; margin-block-start: 0.5rem; }
+        .panel[hidden] { display: none; }
+        pre { min-height: 4rem; padding: 0.5rem; border: 1px solid var(--line); border-radius: 0.375rem; overflow: auto; }
+    </style>
+</head>
+<body>
+    <h1>stimulus-typed demo</h1>
+    <p>Two controllers written with <code>TypedController()</code>, running on stock Stimulus.</p>
+
+    <h2>Counter: targets, values, classes, params, watcher, signal, event</h2>
+    <div data-controller="counter" data-counter-max-value="20" data-counter-over-class="over">
+        <textarea data-counter-target="input" placeholder="Type more than the limit"></textarea>
+        <div class="row">
+            <output data-counter-target="count"></output>
+            <button type="button" data-action="counter#setMax" data-counter-max-param="10">Max 10</button>
+            <button type="button" data-action="counter#setMax" data-counter-max-param="20">Max 20</button>
+            <button type="button" data-action="counter#setMax" data-counter-max-param="140">Max 140</button>
+        </div>
+    </div>
+
+    <h2>Tabs: outlets, watchOutlet</h2>
+    <div data-controller="tabs" data-tabs-panel-outlet=".panel">
+        <div class="row">
+            <button type="button" data-action="tabs#select" data-tabs-index-param="0">First</button>
+            <button type="button" data-action="tabs#select" data-tabs-index-param="1">Second</button>
+            <button type="button" id="add-panel">Add a panel</button>
+        </div>
+    </div>
+    <section class="panel" data-controller="panel">First panel</section>
+    <section class="panel" data-controller="panel">Second panel</section>
+
+    <h2>Events received on window</h2>
+    <pre id="log"></pre>
+
+    <script>
+        document.querySelector('#add-panel').addEventListener('click', () => {
+            const panel = document.createElement('section');
+            panel.className = 'panel';
+            panel.dataset.controller = 'panel';
+            panel.textContent = `Panel added at ${new Date().toLocaleTimeString()}`;
+            document.body.insertBefore(panel, document.querySelector('h2:last-of-type'));
+        });
+    </script>
+    <script type="module" src="/dist/main.js"></script>
+</body>
+</html>
